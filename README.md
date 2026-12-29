@@ -1,6 +1,6 @@
 This project builds a machine learning pipeline that decodes EEG signals to classify left vs right hand motor imagery using Common Spatial Patterns and an SVM classifier.
 
-The final pipeline reached approximately **90% cross-validated accuracy** on session-specific data.
+The original experiment reported approximately **90% cross-validated accuracy** on session-specific data. Its original run selection mixed executed and imagined movement; this number is historical and has not been reproduced with the corrected imagery-only selection.
 
 ## Overview
 
@@ -16,6 +16,8 @@ This project was implemented in Python using:
 
 For this project, I used the **EEG Motor Movement/Imagery Dataset (EEGBCI)** available through the MNE-Python library. The dataset contains multi-channel EEG recordings from subjects performing motor imagery tasks such as imagined left- and right-hand movement.
 
+The notebook selects runs 4 and 8 (imagined left/right fist movement), as specified in the [dataset protocol](https://physionet.org/content/eegmmidb/1.0.0/); run 3 is executed movement and is excluded. T1 and T2 identify left and right events in these runs; T0 is rest.
+
 ## Pipeline
 
 The final pipeline follows this structure:
@@ -29,7 +31,7 @@ Raw EEG
 
 ## Results
 
-The project improved step by step as I refined the signal representation and model setup.
+The historical results below are from the original experiment and should not be interpreted as validated scores for the corrected imagery-only notebook.
 
 | Method | Accuracy |
 |--------|--------:|
